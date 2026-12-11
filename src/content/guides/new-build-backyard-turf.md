@@ -160,7 +160,7 @@ sources:
     url: "https://ecode360.com/48626381"
     checked: "2026-10-16"
 published: "2026-09-25"
-updated: "2026-10-16"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -241,7 +241,7 @@ Four Northern Colorado towns set planting minimums on new lots that turf can't f
 | Frederick | At least 50% living plant coverage in every distinct landscaped area | How the Town applies its turf rule to a backyard is unsettled: ask Frederick Planning |
 | Johnstown | Turf and spray-irrigated areas up to 50% of the rear yard, 2,000 square feet at most, except on lots platted before January 1, 2024 ([code](https://www.johnstownco.gov/DocumentCenter/View/1403/Land-Use-And-Development-Code)) | It depends on whether artificial turf counts, which the code doesn't say: ask Johnstown Planning |
 
-Subdivision guidelines go further. North Ridge allows no turf in front yards, caps irrigated turf at 40% of the rear yard, and wants living plants on at least 50% of a large lot's landscape area within three years, artificial turf not counted. Wellington's Buffalo Creek asks for 2,000 to 2,900 square feet of irrigated sod or drought-tolerant vegetative landscape per yard ([guidelines](https://www.buffalocreekhoa.com/_files/ugd/393016_c765f78371fa41c08df663199318a09e.pdf)). Timnath Lakes allows turf in rear yards only, with approval, and Kitchel Lake won't take it in place of required front-yard sod.
+Subdivision guidelines go further. North Ridge allows no turf in front yards, caps irrigated turf at 40% of the rear yard, and wants living plants on at least 50% of a large lot's landscape area within three years, artificial turf not counted. Wellington's Buffalo Creek asks for 2,000 to 2,900 square feet of irrigated sod or drought-tolerant vegetative landscape per yard (guidelines). Timnath Lakes allows turf in rear yards only, with approval, and Kitchel Lake won't take it in place of required front-yard sod.
 
 Every town's code is in our [guide to artificial turf rules in Northern Colorado](/guides/turf-rules-northern-colorado/); layouts are in [front-yard turf ideas](/guides/front-yard-artificial-turf-ideas/) and [mixing turf, rock and plant beds](/guides/mixing-turf-rock-and-plant-beds/).
 

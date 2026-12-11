@@ -126,7 +126,7 @@ sources:
     checked: "2026-10-16"
   # build-water-rates:source:end
 published: "2026-09-24"
-updated: "2026-10-16"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -185,7 +185,7 @@ The water you stop using comes off the top of your bill, so it is billed at what
 Notes on the table:
 
 - **Fort Collins-Loveland Water District** has two rate sets, depending on where a tap's raw water came from. Areas under the City IGA may include Willow Brook/Observatory Village, Fossil Lake, Linden Park, Sage Creek, Harvest Park and Westchase ([2026 bill insert](https://fclwd.com/wp-content/uploads/2026/01/Back-of-Water-Bill-2026.pdf)).
-- **Greeley** bills against a water budget: Tier 1 is use within your budget, and Tier 4 is use above 151% of it. The [2026 rate manual](https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/131d971ab9564764b86d4ab2b50679d7?v=2d52460e) does not publish the budget formula, so ask Greeley Water whether a smaller lawn changes your budget before you count on dropping a tier.
+- **Greeley** bills against a water budget: Tier 1 is use within your budget, and Tier 4 is use above 151% of it. The 2026 rate manual does not publish the budget formula, so ask Greeley Water whether a smaller lawn changes your budget before you count on dropping a tier.
 - **Little Thompson Water District** gives every tap an annual allotment. Above it, a standard 5/8-inch tap pays an extra $10.00 per 1,000 gallons and other residential taps $20.00 ([Schedule C](https://www.littlethompsonwd.gov/files/d6e8362ff/2026+Section+1502.2+Schedule+C-04162026.pdf)). Its rates changed mid-year, on April 17, 2026. Its fee schedule also lists a Firestone in-city surcharge of 6 percent of usage and base fee; Barefoot Lakes is inside Firestone, so ask the district whether it applies to your tap.
 - **ELCO** does not publish its per-gallon residential rates online. It does publish a conservation charge: $5.61 more per 1,000 gallons once you pass an annual allotment based on lot size ([rate information](https://www.elcowater.org/rate-information)). Use the rate on your bill.
 - **North Weld County Water District** includes the first 6,000 gallons a month in its $31.14 monthly charge, so water saved in a month that stays under 6,000 gallons is worth $0 on the bill; the table's $5.19 applies only to gallons above that. Homes on the Eaton and Severance town systems pay their town's rates, not these.

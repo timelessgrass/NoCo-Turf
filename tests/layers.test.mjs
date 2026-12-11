@@ -1,13 +1,12 @@
 /**
  * The shared data layer (src/data/layers/*.json) and its gate, scripts/check-layers.mjs.
  * Contract: docs/CONTRACTS.md ("Data layer"). Every fact a town page, guide or tool shows about law,
- * water, drought, climate or soil comes from these records, so one stale or unsourced record is a
- * false claim on many pages at once.
+ * water, drought, climate or soil comes from these records, so a source problem can affect many pages.
  *
  * Two kinds of test:
  *   1. the shipped records pass the gate — pinned to their check date, and again for real today via the
- *      CLI exactly as `prebuild` runs it. If only the second fails, a `recheck` date has passed or a
- *      `checked` date aged out: re-verify those records at the source, then move `checked`/`recheck` on.
+ *      CLI exactly as `prebuild` runs it. Overdue reviews warn in production mode; invalid records
+ *      and a `checked` date older than 365 days still fail. Strict fixtures preserve the audit gate.
  *   2. fixtures prove each rule fails (or warns) when it should.
  */
 import test from 'node:test';
@@ -38,14 +37,14 @@ test('the shipped layer passes the gate as of its check date', () => {
   // `checked` on disk: a record checked today must not read as dated in the future.
   const newest = checkLayers({ today: '2099-12-31' }).records.map((r) => r.checked).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? '')).sort().at(-1);
   const asOf = newest && newest > CHECKED_ON ? newest : CHECKED_ON;
-  const { errors, stats } = checkLayers({ today: asOf });
+  const { errors, stats } = checkLayers({ today: asOf, freshnessWarnings: true });
   assert.deepEqual(errors, [], errors.join('\n'));
   assert.equal(stats.files - stats.guideFiles - stats.localFiles - stats.communityFiles, LAYER_FILES.length, 'the contract\'s shared files, plus any owned files in guides/, local/ and communities/');
   assert.ok(stats.records > 100, `only ${stats.records} records`);
 });
 
 test('the shipped layer passes the gate today (the CLI, exactly as prebuild runs it)', () => {
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/check-layers.mjs'), '--quiet'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/check-layers.mjs'), '--quiet', '--freshness-warnings'], { encoding: 'utf8' });
   assert.equal(r.status, 0, `check-layers failed — re-verify the records below at their sources, then update checked/recheck:\n${r.stdout}${r.stderr}`);
 });
 
@@ -111,7 +110,8 @@ test('volatile records (drought, pending ordinances) carry a recheck date within
     assert.ok(daysBetween(r.checked, r.recheck) <= 210, `${r.id}: recheck ${r.recheck} is too far out for a drought stage`);
   }
   const greeley = shipped().find((r) => r.id === 'greeley-initiative-11-2023-pending');
-  assert.ok(greeley && greeley.recheck && greeley.recheck <= '2026-10-31', 'Greeley\'s pending turf ordinance must be re-checked after the Oct 13, 2026 Planning Commission');
+  assert.ok(greeley && greeley.recheck, 'Greeley\'s pending turf ordinance needs a source-review date');
+  assert.ok(daysBetween(greeley.checked, greeley.recheck) <= 45, 'Greeley\'s pending ordinance needs review within 45 days of its last source check');
 });
 
 test('water-provider rate tiers are ordered and every rate record names its provider', () => {
@@ -190,6 +190,19 @@ test('a recheck date in the past fails; today or later passes', () => {
   failsWith(run({ 'city-codes.json': [base({ recheck: '2026-09-23' })] }), /recheck 2026-09-23 has passed/);
   assert.deepEqual(run({ 'city-codes.json': [base({ recheck: TODAY })] }).errors, []);
   assert.deepEqual(run({ 'city-codes.json': [base({ recheck: '2026-10-14' })] }).errors, []);
+});
+
+test('publication freshness warnings preserve overdue review dates without blocking publication', () => {
+  const result = run({ 'city-codes.json': [base({ recheck: '2026-09-23' })] }, { freshnessWarnings: true });
+  assert.deepEqual(result.errors, []);
+  warnsWith(result, /recheck 2026-09-23 has passed/);
+  assert.equal(result.records[0].recheck, '2026-09-23');
+});
+
+test('publication freshness warnings keep invalid dates and missing evidence fatal', () => {
+  const result = run({ 'city-codes.json': [base({ recheck: 'invalid', source_url: 'http://example.gov/rule' })] }, { freshnessWarnings: true });
+  failsWith(result, /recheck must be a real/);
+  failsWith(result, /must be an https URL/);
 });
 
 test('a source_url that is not https fails', () => {

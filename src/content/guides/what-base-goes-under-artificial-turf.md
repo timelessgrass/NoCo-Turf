@@ -89,7 +89,7 @@ sources:
     url: "https://coloradogeologicalsurvey.org/hazards/expansive-soil-rock/"
     checked: "2026-09-24"
 published: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -135,7 +135,7 @@ They're the two rock names most likely to appear on a Northern Colorado quote.
 
 In plain terms, rock of 3/4 inch and smaller with a measured amount of dust ([CDOT Standard Specifications, 703.03](https://www.codot.gov/business/designsupport/cdot-construction-specifications/2023-construction-specifications/2023-specs-book/2023-cdot-specs-book.pdf)). It is street base here too: the standards adopted by Larimer County, Loveland and Fort Collins call for CDOT Class 5 or Class 6 base "free from vegetable matter and lumps or balls of clay" ([Larimer County Urban Area Street Standards 22.5.4](https://larimer.gov/sites/default/files/uploads/2023/ch22_-_construction_specifications_0.pdf)).
 
-**Crusher fines** are smaller and dustier. Longmont's park standards define them as "3/8” minus material with 6% passing a 200-mesh sieve," angular, laid in lifts that are wetted and compacted into a firm path ([City of Longmont](https://longmontcolorado.gov/wp-content/uploads/2026/01/Parks-Development-Design-Standards_2026-01.pdf)). Under turf they are usually the thin top layer.
+**Crusher fines** are smaller and dustier. Longmont's park standards define them as "3/8” minus material with 6% passing a 200-mesh sieve," angular, laid in lifts that are wetted and compacted into a firm path (City of Longmont). Under turf they are usually the thin top layer.
 
 The one Colorado installer we found that publishes its base in inches uses both: 2 inches of Class 6 road base topped with 2 inches of crusher fines (SYNLawn Colorado, a dealer for the national brand).
 

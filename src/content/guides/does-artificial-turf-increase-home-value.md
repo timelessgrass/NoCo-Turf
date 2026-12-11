@@ -90,7 +90,7 @@ sources:
     url: "https://leg.colorado.gov/bills/sb24-081"
     checked: "2026-09-24"
 published: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -164,7 +164,7 @@ Then set the turf's age against a realistic life under Northern Colorado's altit
 
 A yard that needs no summer watering shows up on the bill, and Greeley and Windsor buyers have particular reasons to look at it.
 
-- **Greeley** bills single-family homes against a water budget. The indoor part comes from household size, at 45 gallons a day per person; the outdoor part is sized to the yard's irrigable square footage, and the city asks customers to report changes to it ([Greeley Water](https://greeleyco.gov/water-and-sewer/save-water/budget-your-water/)). In 2026, water within budget costs $6.18 per 1,000 gallons, and above 151% of budget it costs $13.01 ([2026 rate manual](https://cogy-p-001.sitecorecontenthub.cloud/api/public/content/131d971ab9564764b86d4ab2b50679d7?v=2d52460e)). The city's page does not say whether turf counts as irrigable area, so a buyer should ask Greeley Water what area is on file for the address: it sets the outdoor budget the new owner starts with.
+- **Greeley** bills single-family homes against a water budget. The indoor part comes from household size, at 45 gallons a day per person; the outdoor part is sized to the yard's irrigable square footage, and the city asks customers to report changes to it ([Greeley Water](https://greeleyco.gov/water-and-sewer/save-water/budget-your-water/)). In 2026, water within budget costs $6.18 per 1,000 gallons, and above 151% of budget it costs $13.01 (2026 rate manual). The city's page does not say whether turf counts as irrigable area, so a buyer should ask Greeley Water what area is on file for the address: it sets the outdoor budget the new owner starts with.
 - **Windsor's** 2026 water, sewer and stormwater rate change raised the total monthly bill for an average single-family home by about 26% ([Town of Windsor](https://www.windsorco.gov/1440/2026-Water-Sewer-and-Stormwater-Rate-Inc)). Outdoor watering is the part of that bill a yard controls.
 
 What a bluegrass lawn uses, in gallons and in dollars at each Northern Colorado provider's 2026 rates, is in our [guide to water savings from artificial turf](/guides/water-savings/).

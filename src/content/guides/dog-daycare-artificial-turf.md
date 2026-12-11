@@ -180,7 +180,7 @@ sources:
     url: "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USC00053553&format=json"
     checked: "2026-09-25"
 published: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-10"
 related:
   services:
     - pet-turf
@@ -239,7 +239,7 @@ One distinction matters. A play yard where dogs mix is a "common area." A run wh
 
 ## Where can the washdown water go?
 
-Not to a storm drain. In [Fort Collins](/areas/fort-collins-co/), storm sewers carry runoff to the creeks and the Poudre River without treatment, and the city lists pet waste among the pollutants ([Fort Collins Utilities](https://www.fortcollins.gov/Services/Utilities/Other-Utilities-Pages/Water/Stormwater)). The code bars sending untreated polluted or contaminated water to streets or storm drains, directly or by letting it migrate there ([Sec. 26-498](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH26UT_ARTVIISTUT_DIV1GE_S26-498WAQUCO)). Contaminated water includes "nutrients such as nitrogen and phosphorous" and disease-causing biological agents ([Sec. 26-491](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH26UT_ARTVIISTUT_DIV1GE_S26-491DE)); NC State Extension notes "the concentrated nitrogen and excess salts in dog urine" ([NC State](https://content.ces.ncsu.edu/dogs-and-turfgrass-interactions)).
+Not to a storm drain. In [Fort Collins](/areas/fort-collins-co/), storm sewers carry runoff to the creeks and the Poudre River without treatment, and the city lists pet waste among the pollutants ([Fort Collins Utilities](https://www.fortcollins.gov/Services/Utilities/Other-Utilities-Pages/Water/Stormwater)). The code bars sending untreated polluted or contaminated water to streets or storm drains, directly or by letting it migrate there ([Sec. 26-498](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH26UT_ARTVIISTUT_DIV1GE_S26-498WAQUCO)). Contaminated water includes "nutrients such as nitrogen and phosphorous" and disease-causing biological agents ([Sec. 26-491](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH26UT_ARTVIISTUT_DIV1GE_S26-491DE)); NC State Extension notes "the concentrated nitrogen and excess salts in dog urine" (NC State).
 
 The sanitary sewer isn't automatic either. Fort Collins bars stormwater, surface water and subsurface drainage from it unless the Utilities Executive Director authorizes it in writing ([Sec. 26-331](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH26UT_ARTIVWA_DIV6USRE_S26-331EXDIPR)), and bars connecting areaway drains or other surface-runoff sources to a sanitary line ([Sec. 26-258](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH26UT_ARTIVWA_DIV3COSY_S26-258WASELIGERE)). An open yard catches rain and snowmelt as well as rinse water, so its drain sits between the two systems. Settle the outlet in writing with whoever provides your sewer service before the base is designed.
 

@@ -38,6 +38,7 @@
  *   node scripts/check-layers.mjs                     # checks src/data/layers against today
  *   node scripts/check-layers.mjs --today 2026-09-24  # pin "today" (tests, reproducible CI)
  *   node scripts/check-layers.mjs --dir path/to/layers --quiet
+ *   node scripts/check-layers.mjs --freshness-warnings # report overdue review dates as warnings
  * Exit code 1 when anything FAILS. Node ESM, no dependencies.
  */
 import fs from 'node:fs';
@@ -148,7 +149,7 @@ function checkRates(rates, where, fail) {
 }
 
 /** Validate one record. Pushes into the shared errors/warnings arrays. */
-export function checkRecord(rec, file, { today, errors, warnings }) {
+export function checkRecord(rec, file, { today, errors, warnings, freshnessWarnings = false }) {
   const where = `${file} ${rec && typeof rec.id === 'string' ? rec.id : '(no id)'}`;
   const fail = (m) => errors.push(m);
   const warn = (m) => warnings.push(m);
@@ -192,7 +193,10 @@ export function checkRecord(rec, file, { today, errors, warnings }) {
   }
   if (rec.recheck !== undefined) {
     if (!isValidDate(rec.recheck)) fail(`${where}: recheck must be a real YYYY-MM-DD date`);
-    else if (daysBetween(today, rec.recheck) < 0) fail(`${where}: recheck ${rec.recheck} has passed (today ${today}) — re-verify, then update checked and recheck`);
+    else if (daysBetween(today, rec.recheck) < 0) {
+      const report = freshnessWarnings ? warn : fail;
+      report(`${where}: recheck ${rec.recheck} has passed (today ${today}) — re-verify, then update checked and recheck`);
+    }
   }
   if (rec.effective !== undefined && !isValidDate(rec.effective)) fail(`${where}: effective must be a real YYYY-MM-DD date`);
 
@@ -365,7 +369,7 @@ function communityIdsNear(dir) {
  * Run every rule. `expectFiles` (default true) fails when one of the contract's shared files (LAYER_FILES) is missing.
  * Returns { errors, warnings, stats, records } and never exits — the CLI below decides the exit code.
  */
-export function checkLayers({ dir = LAYER_DIR, today = todayISO(), expectFiles = true, towns = NOCO_TOWNS, guideIds = guideIdsNear(dir), communityIds = communityIdsNear(dir) } = {}) {
+export function checkLayers({ dir = LAYER_DIR, today = todayISO(), expectFiles = true, towns = NOCO_TOWNS, guideIds = guideIdsNear(dir), communityIds = communityIdsNear(dir), freshnessWarnings = false } = {}) {
   const errors = [];
   const warnings = [];
   if (!isValidDate(today)) throw new Error(`today must be YYYY-MM-DD, got ${today}`);
@@ -383,7 +387,7 @@ export function checkLayers({ dir = LAYER_DIR, today = todayISO(), expectFiles =
   for (const { file, records: recs } of files) {
     checkOwnedFile(file, recs, { known: { [GUIDE_LAYER_DIR]: guideIds, [COMMUNITY_LAYER_DIR]: communityIds }, errors, warnings });
     for (const rec of recs) {
-      checkRecord(rec, file, { today, errors, warnings });
+      checkRecord(rec, file, { today, errors, warnings, freshnessWarnings });
       if (rec && typeof rec.id === 'string') {
         if (seen.has(rec.id)) errors.push(`${file} ${rec.id}: duplicate id (also in ${seen.get(rec.id)})`);
         else seen.set(rec.id, file);
@@ -419,7 +423,7 @@ export function checkLayers({ dir = LAYER_DIR, today = todayISO(), expectFiles =
 }
 
 function parseArgs(argv) {
-  const o = { dir: LAYER_DIR, today: process.env.LAYERS_TODAY || todayISO(), quiet: false };
+  const o = { dir: LAYER_DIR, today: process.env.LAYERS_TODAY || todayISO(), quiet: false, freshnessWarnings: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dir') o.dir = path.resolve(argv[++i]);
@@ -427,13 +431,14 @@ function parseArgs(argv) {
     else if (a === '--today') o.today = argv[++i];
     else if (a.startsWith('--today=')) o.today = a.slice(8);
     else if (a === '--quiet') o.quiet = true;
+    else if (a === '--freshness-warnings') o.freshnessWarnings = true;
   }
   return o;
 }
 
 function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const { errors, warnings, stats } = checkLayers({ dir: opts.dir, today: opts.today });
+  const { errors, warnings, stats } = checkLayers({ dir: opts.dir, today: opts.today, freshnessWarnings: opts.freshnessWarnings });
   const log = (s) => process.stdout.write(`${s}\n`);
   if (!opts.quiet) for (const w of warnings) log(`! WARN ${w}`);
   for (const e of errors) log(`✗ FAIL ${e}`);

@@ -21,5 +21,5 @@ export const PRELAUNCH = false; // launched 2026-09-29 (Ty's go)
  */
 export const SHOW_DRAFTS = PRELAUNCH;
 
-/** The one easing curve and duration scale live in the design tokens once creative direction is
- *  approved (gate 5). Until then there is no design system — see DESIGN-PENDING.md. */
+/** The easing curves, duration scale and current design tokens live in src/styles/tokens.css.
+ *  DESIGN-PENDING.md preserves the earlier prelaunch checkpoint. */

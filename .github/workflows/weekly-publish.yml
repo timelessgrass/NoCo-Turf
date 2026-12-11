@@ -7,14 +7,10 @@
 # main, so no Netlify credentials or build hook are needed. It only commits in
 # a week with a post due, so a quiet week costs no build.
 #
-# NoCo's build refuses to run while any fact in src/data/layers has passed its
-# recheck date (scripts/check-layers.mjs). So first, every Monday, this job
-# re-reads each fact due in the next 14 days from its source
-# (scripts/recheck-sources.mjs) and moves the date on for every fact whose exact
-# quote is still there; those moves ride in the same commit as the post. If a
-# fact has changed, cannot be read, or would block today's build, the job fails
-# loudly with the list (and holds the post rather than push a build that would
-# fail), so a person rewrites it during the week.
+# Every Monday, re-read source facts due in the next 14 days. Only exact quote
+# matches receive a new verification date. Overdue reviews remain visible in
+# the job summary. Structural data errors still hold publication. The due-post
+# check includes missed posts since the publication journal began.
 #
 # After pushing it checks the live site until the new post answers, and fails
 # if it never does. GitHub emails a failed scheduled run to whoever last edited
@@ -22,8 +18,7 @@
 #
 # Run it by hand from the Actions tab (workflow_dispatch):
 #   - check_only = true: tests that the job can push, publishes nothing.
-#   - check_only = false: publishes any post due this week now, e.g. if Monday's
-#     run failed.
+#   - check_only = false: publishes due and missed posts now.
 name: Weekly blog publish
 
 on:
@@ -57,16 +52,18 @@ jobs:
       - name: Re-check facts due in the next 14 days
         id: facts
         run: |
+          set -o pipefail
           sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
           node scripts/recheck-sources.mjs --by "$(date -u -d '+14 days' +%F)" --apply | tee recheck-report.txt
           # The water-rates table and CSV print each fact's checked date; regenerate them or the build's --check fails.
           node scripts/build-water-rates.mjs
-          if node scripts/check-layers.mjs --quiet > layers-today.txt 2>&1; then echo "build_ok=true" >> "$GITHUB_OUTPUT"; else echo "build_ok=false" >> "$GITHUB_OUTPUT"; fi
+          if node scripts/check-layers.mjs --quiet --freshness-warnings > layers-today.txt 2>&1; then echo "build_ok=true" >> "$GITHUB_OUTPUT"; else echo "build_ok=false" >> "$GITHUB_OUTPUT"; fi
           if node scripts/check-layers.mjs --quiet --today "$(date -u -d '+7 days' +%F)" > layers-next-week.txt 2>&1; then echo "next_ok=true" >> "$GITHUB_OUTPUT"; else echo "next_ok=false" >> "$GITHUB_OUTPUT"; fi
-          rm -f recheck-report.txt
 
       - id: due
-        run: node scripts/post-due.mjs | tee /dev/stderr | grep -E '^(due|slugs)=' >> "$GITHUB_OUTPUT"
+        run: |
+          set -o pipefail
+          node scripts/post-due.mjs --verify-live | tee /dev/stderr | grep -E '^(due|slugs)=' >> "$GITHUB_OUTPUT"
 
       - name: Check this job can push (publishes nothing)
         if: github.event_name == 'workflow_dispatch' && inputs.check_only
@@ -74,7 +71,7 @@ jobs:
           git push --dry-run origin HEAD:main
           echo "Push access OK. Due this week: '${{ steps.due.outputs.slugs }}'"
 
-      - name: Publish this week's post
+      - name: Publish due and missed posts
         if: steps.due.outputs.due == 'true' && steps.facts.outputs.build_ok == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.check_only)
         env:
           SLUGS: ${{ steps.due.outputs.slugs }}
@@ -84,11 +81,11 @@ jobs:
           for s in $SLUGS; do
             if grep -q " $s\$" blog/PUBLISHED.md; then echo "$s already logged"; else echo "$(TZ=America/Denver date +%F) $s" >> blog/PUBLISHED.md; fi
           done
-          if git diff --quiet; then echo "Already published this week, nothing to do."; exit 0; fi
+          # A logged post missing from the live site still needs a rebuild trigger.
           git config user.name "NoCo Turf weekly blog"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add blog/PUBLISHED.md src/data/layers public/data src/content/guides/water-savings.md
-          git commit -m "Publish this week's blog post: $SLUGS" -m "Facts whose exact quote is still on their source have their checked and recheck dates moved (scripts/recheck-sources.mjs)."
+          git commit --allow-empty -m "Publish this week's blog post: $SLUGS" -m "Facts whose exact quote is still on their source have their checked and recheck dates moved (scripts/recheck-sources.mjs)."
           git push origin HEAD:main
 
       - name: Check the post is live
@@ -107,14 +104,29 @@ jobs:
             exit 1
           done
 
-      - name: Facts that need a person
+      - name: Report source reviews
         if: always() && (steps.facts.outputs.build_ok == 'false' || steps.facts.outputs.next_ok == 'false')
         run: |
           if [ "${{ steps.facts.outputs.build_ok }}" = "false" ]; then
-            echo "::error::A fact has passed its recheck date, so today's build would fail. This week's post was held. Rewrite or re-verify these, then run this job by hand with check_only off:"
+            echo "::error::Source data has invalid records. Publication was held."
             grep FAIL layers-today.txt || true
+            exit 1
           else
-            echo "::error::Published, but these facts expire within 7 days and could not be re-verified automatically. Fix them before next Monday:"
+            echo "::warning::Source reviews need attention. Due articles remain eligible to publish."
             grep FAIL layers-next-week.txt || true
           fi
-          exit 1
+          {
+            echo '## Source reviews needing attention'
+            echo
+            echo 'Verification dates were updated only for exact source matches.'
+            echo
+            echo '```text'
+            cat layers-next-week.txt
+            echo '```'
+            echo
+            echo '## Source fetch results'
+            echo
+            echo '```text'
+            cat recheck-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -664,7 +664,7 @@ function kindOf(file) {
   return null;
 }
 
-export async function run({ root = REPO, files = [], log = console.log } = {}) {
+export async function run({ root = REPO, files = [], log = console.log, freshnessWarnings = false } = {}) {
   let fails = 0, warns = 0;
   let schemas = {};
   try {
@@ -780,7 +780,7 @@ export async function run({ root = REPO, files = [], log = console.log } = {}) {
     const errors = [], warnings = [];
     const recs = layers.fileRecords.get(ownFile);
     checkOwnedFile(ownFile, recs, { errors, warnings });
-    for (const r of recs) checkRecord(r, ownFile, { today: LAYER_TODAY, errors, warnings });
+    for (const r of recs) checkRecord(r, ownFile, { today: LAYER_TODAY, errors, warnings, freshnessWarnings });
     for (const e of errors) out.push(['FAIL', `layer file: ${e}`]);
     for (const w of warnings) out.push(['WARN', `layer file: ${w}`]);
   };
@@ -973,7 +973,7 @@ export async function run({ root = REPO, files = [], log = console.log } = {}) {
         const errors = [], warnings = [];
         const recs = layers.fileRecords.get(ownFile);
         checkOwnedFile(ownFile, recs, { errors, warnings });
-        for (const r of recs) checkRecord(r, ownFile, { today: LAYER_TODAY, errors, warnings });
+        for (const r of recs) checkRecord(r, ownFile, { today: LAYER_TODAY, errors, warnings, freshnessWarnings });
         for (const e of errors) out.push(['FAIL', `layer file: ${e}`]);
         for (const w of warnings) out.push(['WARN', `layer file: ${w}`]);
       }
@@ -1229,12 +1229,14 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve
 if (isMain) {
   const args = process.argv.slice(2);
   let root = REPO;
+  let freshnessWarnings = false;
   const files = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--root') root = path.resolve(args[++i]);
     else if (args[i].startsWith('--root=')) root = path.resolve(args[i].slice(7));
+    else if (args[i] === '--freshness-warnings') freshnessWarnings = true;
     else files.push(args[i]);
   }
-  const { fails } = await run({ root, files });
+  const { fails } = await run({ root, files, freshnessWarnings });
   process.exit(fails ? 1 : 0);
 }

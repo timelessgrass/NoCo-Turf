@@ -237,16 +237,16 @@
     "id": "sprinkler-system-after-artificial-turf.fclwd-smart-controller-credit",
     "layer": "rebate",
     "applies_to": ["fort-collins-co", "loveland-co", "timnath-co", "windsor-co"],
-    "fact": "Fort Collins-Loveland Water District gives a $100 bill credit for a WaterSense-labeled smart sprinkler controller bought in 2026, with the receipt emailed by November 30, 2026.",
-    "quote": "Purchase an EPA WaterSense-certified smart sprinkler controller, rain sensor or rotary sprinkler nozzles (high-efficiency nozzles) in 2026, before 11/30/2026. … EPA Water Sense Certified Smart Controller – $100 bill credit",
+    "fact": "Fort Collins-Loveland Water District's smart-sprinkler rebate program is closed for 2026, and the district asks customers to check back in spring 2027 for the next program details.",
+    "quote": "The rebate program has closed for 2026. Please check back in spring 2027 for next year's program details.",
     "source_url": "https://fclwd.com/smart-sprinkler-rebate/",
     "source_label": "Fort Collins-Loveland Water District, WaterSense Smart Sprinkler Rebate Program",
-    "checked": "2026-09-25",
+    "checked": "2026-12-10",
     "reachable": true,
     "status": "VERIFIED",
-    "recheck": "2026-12-01",
-    "numbers": ["100", "2026", "11/30", "11", "30"],
-    "notes": "Also $25 for a rain sensor and up to $4 per rotary nozzle; one controller and one rain sensor per account per calendar year. The 2026 window closes 2026-11-30."
+    "recheck": "2027-01-09",
+    "numbers": ["2026", "2027"],
+    "notes": "Also $25 for a rain sensor and up to $4 per rotary nozzle; one controller and one rain sensor per account per calendar year. The 2026 window closes 2026-11-30. Manually checked the current official source on 2026-12-10. Seasonal windows were reviewed in context. Closure and opening statements were updated where the source now reports a change."
   },
   {
     "id": "sprinkler-system-after-artificial-turf.fclwd-backflow-pvb",

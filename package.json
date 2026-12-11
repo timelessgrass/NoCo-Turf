@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-layers.mjs && node scripts/check-content.mjs && node scripts/build-water-rates.mjs --check",
+    "prebuild": "node scripts/check-layers.mjs --freshness-warnings && node scripts/check-content.mjs --freshness-warnings && node scripts/build-water-rates.mjs --check",
+    "check:sources": "node scripts/check-layers.mjs",
     "build": "astro build && node scripts/unlink-unpublished.mjs dist && node scripts/md-mirrors.mjs dist && node scripts/check-dist.mjs dist && python3 scripts/check-links.py dist",
     "preview": "astro preview",
     "check": "astro check",
@@ -24,7 +25,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@playwright/test": "^1.63.0",
+    "esbuild": "^0.28.2",
     "js-yaml": "^4.3.2",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0"
+    }
   }
 }

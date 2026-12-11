@@ -1,5 +1,6 @@
 ---
 /** "Sources, checked on" — the receipts under a page built from public records. Each with its check date. */
+import { sourceHref } from '../lib/source-links.mjs';
 interface Props { sources: { label: string; url: string; checked?: string }[]; title?: string; }
 const { sources, title = 'Sources' } = Astro.props;
 const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -8,7 +9,7 @@ const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('
   <details class="src">
     <summary><span class="label">{title}</span><span class="src__n num">{sources.length}</span></summary>
     <ol>
-      {sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a>{s.checked && <span class="src__d"> · checked {fmt(s.checked)}</span>}</li>)}
+      {sources.map((s) => <li>{sourceHref(s.url) ? <a href={s.url} rel="noopener">{s.label}</a> : <span>{s.label} (link unavailable)</span>}{s.checked && <span class="src__d"> · checked {fmt(s.checked)}</span>}</li>)}
     </ol>
   </details>
 )}

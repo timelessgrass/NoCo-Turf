@@ -99,7 +99,7 @@ sources:
     url: "https://www.colorado811.org/residential-digging"
     checked: "2026-10-16"
 published: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-10"
 related:
   services:
     - playground-turf
@@ -118,7 +118,7 @@ If a trampoline is arriving for the holidays, a turf yard changes the questions.
 
 ## What do pediatricians and safety agencies say first?
 
-That most children shouldn't jump at home. The American Academy of Pediatrics recommends keeping kids away from trampolines except with professional coaches and specialized equipment, and says children under 6 should never jump ([AAP](https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Trampolines-What-You-Need-to-Know.aspx)). It counts about 110,000 trampoline-linked emergency room visits in the U.S. a year, and two of the ways children get hurt involve the ground and the frame around the mat: falling from the jumping surface to the ground, and falling on the springs, hooks or frame.
+That most children shouldn't jump at home. The American Academy of Pediatrics recommends keeping kids away from trampolines except with professional coaches and specialized equipment, and says children under 6 should never jump (AAP). It counts about 110,000 trampoline-linked emergency room visits in the U.S. a year, and two of the ways children get hurt involve the ground and the frame around the mat: falling from the jumping surface to the ground, and falling on the springs, hooks or frame.
 
 For families who go ahead, the rules agree:
 
