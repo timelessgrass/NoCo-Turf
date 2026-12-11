@@ -5,6 +5,7 @@
  * the panel so two providers compare honestly); otherwise the provider's record sentence stands in.
  */
 import Icon from './Icon.astro';
+import { sourceHref } from '../lib/source-links.mjs';
 import { rateRows, money, fmtDate, type LayerRecord } from './TownData';
 interface Props { records: LayerRecord[] }
 const { records } = Astro.props;
@@ -49,12 +50,12 @@ const providers = order.map((name) => {
                 ))}
               </tbody>
             </table>
-            <p class="twat__src"><a href={r.source_url} rel="noopener">{r.source_label}<Icon name="external" size={13} /></a>{r.rates?.effective && <span> · effective {fmtDate(r.rates.effective)}</span>}</p>
+            <p class="twat__src">{sourceHref(r.source_url) ? <a href={r.source_url} rel="noopener">{r.source_label}<Icon name="external" size={13} /></a> : <span>{r.source_label} (link unavailable)</span>}{r.rates?.effective && <span> · effective {fmtDate(r.rates.effective)}</span>}</p>
           </figure>
         );
       })}
       {p.notes.map((r) => (
-        <p class="twat__note">{r.fact} <a href={r.source_url} rel="noopener" aria-label={`Source: ${r.source_label ?? r.provider ?? 'water provider'}`}>Source<Icon name="external" size={12} /></a></p>
+        <p class="twat__note">{r.fact} {sourceHref(r.source_url) ? <a href={r.source_url} rel="noopener" aria-label={`Source: ${r.source_label ?? r.provider ?? 'water provider'}`}>Source<Icon name="external" size={12} /></a> : <span>{r.source_label} (link unavailable)</span>}</p>
       ))}
     </div>
   ))}

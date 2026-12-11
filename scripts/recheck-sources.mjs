@@ -23,6 +23,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { LAYER_DIR, todayISO, daysBetween } from './check-layers.mjs';
+import { docxText } from './docx-text.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -78,6 +79,9 @@ async function sourceText(url) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const type = res.headers.get('content-type') || '';
   const body = Buffer.from(await res.arrayBuffer());
+  if (type.includes('wordprocessingml') || /\.docx(?:[?#]|$)/i.test(res.url)) {
+    return decodeEntities(docxText(body));
+  }
   if (type.includes('pdf') || body.subarray(0, 5).toString() === '%PDF-') {
     const tmp = path.join(os.tmpdir(), `recheck-${process.pid}-${Math.abs(hash(url))}.pdf`);
     fs.writeFileSync(tmp, body);

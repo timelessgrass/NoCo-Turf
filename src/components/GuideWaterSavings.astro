@@ -14,6 +14,7 @@
  * to the static table. Results are announced through a polite live region, debounced.
  */
 import providers from '../data/layers/water-providers.json';
+import { sourceHref } from '../lib/source-links.mjs';
 import { buildRows, GAL_PER_SQFT_YEAR, GAL_PER_SQFT_INCH, IRRIGATION_IN } from '../../scripts/build-water-rates.mjs';
 
 const byId = new Map((providers as any[]).map((r) => [r.id, r]));
@@ -29,7 +30,7 @@ const tier = (s: string | null) => (s ? s.replace(/\s*\(([^)]*)\)$/, ', $1') : s
 
 const data = rows.map((r) => ({
   id: r.id, name: r.provider, low: r.low, top: r.top, lt: tier(r.lowTier), tt: tier(r.topTier),
-  fact: r.rec.fact, src: r.rec.source_label, url: r.rec.source_url, checked: day(r.rec.checked),
+  fact: r.rec.fact, src: r.rec.source_label, url: sourceHref(r.rec.source_url), checked: day(r.rec.checked),
   eff: r.id === 'nwcwd-rates-2026' ? 'in effect May 2026' : `effective ${day(r.effective)}`,
   over: r.overage ?? null, overFact: r.overage ? overFact(r.cfg.overage.id) : null,
 }));
@@ -190,7 +191,7 @@ const json = JSON.stringify({ gps: GPS, inch: IRRIGATION_IN, gpi: GAL_PER_SQFT_I
 </style>
 
 <script>
-  type Row = { id: string; name: string; low: number | null; top: number | null; lt: string | null; tt: string | null; fact: string; src: string; url: string; checked: string; eff: string; over: number | null; overFact: string | null };
+  type Row = { id: string; name: string; low: number | null; top: number | null; lt: string | null; tt: string | null; fact: string; src: string; url?: string; checked: string; eff: string; over: number | null; overFact: string | null };
   const root = document.querySelector<HTMLElement>('[data-gws]');
   if (root) {
     const D = JSON.parse(root.querySelector('[data-gws-data]')!.textContent || '{}') as { gps: number; inch: number; gpi: string; axis: number; why0: string; src0: string; rows: Row[] };
@@ -255,9 +256,9 @@ const json = JSON.stringify({ gps: GPS, inch: IRRIGATION_IN, gpi: GAL_PER_SQFT_I
       // The source line is built with the DOM: an href template in this inlined script reads as a broken link to crawlers.
       const srcEl = $('[data-gws-src]');
       if (r) {
-        const a = document.createElement('a');
-        a.href = r.url; a.rel = 'noopener'; a.textContent = r.src;
-        srcEl.replaceChildren('Source: ', a, ` · checked ${r.checked} · rates ${r.eff}. Base charges and sewer are not counted.`);
+        const reference = r.url ? Object.assign(document.createElement('a'), { href: r.url, rel: 'noopener' }) : document.createElement('span');
+        reference.textContent = r.url ? r.src : `${r.src} (link unavailable)`;
+        srcEl.replaceChildren('Source: ', reference, ` · checked ${r.checked} · rates ${r.eff}. Base charges and sewer are not counted.`);
       } else srcEl.innerHTML = src; // src0 is the server-built line, or empty
       clearTimeout(timer);
       timer = window.setTimeout(() => { live.textContent = `${n(gal)} gallons a year for ${n(feet)} square feet. ${say}`; }, 700);

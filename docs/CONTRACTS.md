@@ -65,9 +65,20 @@ playground-surfacing handbook, say — goes in the shared `standards.json`, not 
 Its records resolve by id wherever a page cites them (`src/lib/layers.ts`, `TownData.ts`) and are never swept
 onto a town page: they say nothing local.
 
-`scripts/check-layers.mjs` fails the build on: a missing field, a duplicate id (across every file, `guides/` and
+`scripts/check-layers.mjs` fails on a missing field, a duplicate id (across every file, `guides/` and
 `local/` included), an `applies_to` slug not in territory.mjs, `checked` older than 365 days (warns > 180), a
 `recheck` date in the past, or a `source_url` that is not https.
+
+Production prebuild uses `--freshness-warnings` for both the layer and content checkers. An overdue
+`recheck` date produces a warning in that mode. Invalid dates, missing evidence, unsupported content,
+duplicate records and the other validation failures still stop the build. `npm run check:sources`
+retains the strict source-review check. The weekly workflow reports unresolved reviews and source
+fetch results in its job summary. A failed fetch never advances a verification date.
+
+`src/lib/source-links.mjs` records individual source URLs confirmed to return 404. Public attribution
+keeps its label and checked date without offering a dead link, including the interactive water tool.
+The original URL remains in the research record for provenance. Access-restricted and transient failures
+are not included. A verified replacement remains linkable and must support the claim it is cited for.
 
 **Guide-owned files — `src/data/layers/guides/{guide-id}.json`.** Same record contract, same gate, one file per
 guide, named for the guide's file (`src/content/guides/{guide-id}.md`). Every id in it starts with

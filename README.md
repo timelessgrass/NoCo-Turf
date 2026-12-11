@@ -3,15 +3,15 @@
 Rebuild of nocoturf.com (artificial turf, Northern Colorado) by To The Max Media. Astro 7 static site on
 Netlify; every page ships its content in the raw HTML so search engines and answer engines can read it.
 
-## State: PRELAUNCH — foundation built, design pending
+## State: production website
 
-- `src/data/site.ts` has `PRELAUNCH = true`: every page is `noindex, nofollow`, robots.txt disallows all, the
-  sitemap is empty. `netlify.toml` also sends `X-Robots-Tag: noindex, nofollow`, and the Netlify site has visitor
-  access control on. At launch all three come off together (tests/prelaunch.test.mjs keeps the first two in step).
-- The live nocoturf.com is still the old vendor site on BunnyCDN. **Do not attach nocoturf.com in Netlify until
-  launch** — DNS moves then, together with the 301 map in `public/_redirects`.
-- There is no design yet, on purpose: see `DESIGN-PENDING.md`. Creative direction waits for Brian's answer to
-  "what do you physically touch first on a job?" and his own job photos.
+`src/data/site.ts` has `PRELAUNCH = false` and records the September 29, 2026 launch. The public site serves
+the current design, indexable pages and a populated sitemap. The historical design checkpoint is retained
+in `DESIGN-PENDING.md`; it does not describe the current release state.
+
+The December 10 upkeep sweep is prepared on an isolated review branch. It is not a production release.
+Publishing and client delivery are held for Ty's review. Check the canonical project brief for the current
+workstream and evidence, rather than treating this README as deployment confirmation.
 
 ## Run
 
@@ -20,9 +20,14 @@ npm ci
 npm run dev -- --host 127.0.0.1
 npm run build      # prebuild checks → astro build → dist checks
 npm test           # astro check + node:test suites
+npm run check:sources # strict source-review audit; overdue reviews fail this separate check
 ```
 
 Node 24 (matches netlify.toml).
+
+Production prebuild reports overdue research-review dates as warnings while invalid records and the
+other content checks remain fatal. The weekly publishing job reports the review backlog and includes
+missed posts since the publication journal began. Failed source fetches never advance verification dates.
 
 ## Where things live
 
@@ -49,10 +54,17 @@ Node 24 (matches netlify.toml).
 Netlify builds on every push to `main`, on Brian's account. Commit locally; push only on Ty's explicit
 "push" / "deploy" / "ship".
 
-## Before launch (gates 10–12 — see the plan's Phase 6)
+## Release and account checks
 
 - NoCo's number is 970-528-1076 (2026-10-01); its GBP phone must match. 720-630-0108 stays with TIMELESS Grand Strand and is banned on NoCo pages.
 - GBP address model decided (storefront vs service-area); NAP byte-identical across GBP, site, JSON-LD, listings.
 - A live test lead reaches Brian's inbox, the portal and the notification — confirmed by Brian.
-- `PRELAUNCH = false` + delete the X-Robots-Tag line; Netlify access control scoped to non-production.
-- DNS → Netlify; `curl -sIL https://nocoturf.com/` shows one hop to www; the redirect map is live.
+- Keep `PRELAUNCH = false` on production and preserve intentional noindex on private/conversion routes and markdown mirrors.
+- Confirm the apex redirect and legacy URL map after a release. Netlify account protection and complete deploy history need authorized account access.
+- Run the full build and tests, inspect phone and desktop pages, and verify every newly published post on the public site.
+
+## SVG build dependency patch
+
+The scoped npm override pins `css-what` to `8.1.0` below `svgo`. This addresses the selector parser advisories without downgrading Astro. Keep the checked-in lockfile and supported Node version. Remove the override when upstream accepts the patched version, then rerun the build and tests before release.
+
+The weekly selector also verifies the latest journal batch with `--verify-live`, even after more than seven days. A journal entry records the deploy request, not proof that deployment succeeded. Missing or redirected articles are retried with an empty rebuild-trigger commit when needed; unavailable verification fails explicitly. A verified quiet week does not trigger a build.

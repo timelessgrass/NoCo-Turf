@@ -144,7 +144,7 @@ sources:
     url: "https://patents.google.com/patent/US10323361B1/en"
     checked: "2026-09-25"
 published: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-10"
 related:
   services:
     - playground-turf
@@ -214,7 +214,7 @@ Not the way it ruins a lawn. Springfree says grass under a trampoline suffers mo
 - **Expect flat spots.** Pile pressed down all season needs brushing to stand again; see [matted artificial turf](/guides/matted-artificial-turf/).
 - **Anchor it anyway.** Springfree ranks turf above concrete for a trampoline because anchors can hold it down.
 
-The American Academy of Pediatrics recommends that children of all ages avoid trampolines and that children under 6 never jump. For families who get one anyway, it says to set the bouncing surface as close to the ground as possible, far from trees, walls, buildings and other play areas ([AAP](https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Trampolines-What-You-Need-to-Know.aspx)).
+The American Academy of Pediatrics recommends that children of all ages avoid trampolines and that children under 6 never jump. For families who get one anyway, it says to set the bouncing surface as close to the ground as possible, far from trees, walls, buildings and other play areas (AAP).
 
 ## How do you keep turf from wearing out under the swings and slide?
 
@@ -232,6 +232,6 @@ Keep an offcut from the same roll so a worn patch can be [replaced to match](/gu
 
 - **Call 811.** Colorado 811 says state law requires property owners to contact it at least two full business days before digging, not counting the day of notice, and lists digging holes for swing sets and driving landscaping stakes among its examples ([Colorado 811](https://www.colorado811.org/residential-digging)). It doesn't mark private lines such as sprinkler lines, which a turf yard may still have. Rainbow Play Systems says utilities in the play zone must be located before an anchored set is assembled ([Rainbow Play Systems](https://www.rainbowplay.com/create-a-safe-play-set-area-2/)). Not legal advice.
 - **Check the permit rule.** [Fort Collins](/areas/fort-collins-co/) exempts swings, playhouses and other play equipment from a residential permit when the total area is 120 square feet or less, with no more than one elevated playhouse, of at most 64 square feet and 6 feet high ([City of Fort Collins](https://www.fortcollins.gov/Business/Permits-and-Licensing/Building-Permits)). Elsewhere it depends on the town's adopted building code: ask the town's Planning or Building office.
-- **Check the HOA.** Barefoot Lakes in [Firestone](/areas/firestone-co/) keeps play structures to rear or side yards, at least 5 feet from the property line and no taller than 12 feet ([Barefoot Lakes guidelines](https://www.stvrainmd.live/files/5457a4faf/SVLMD+-+2026+08+07+-+Amended+%26+Restated+Residential+Improvement+Guidelines+%26+Site+Restrictions+for+Barefoot.pdf)). Buffalo Creek in [Wellington](/areas/wellington-co/) doesn't allow metal A-frame swing sets ([Buffalo Creek guidelines](https://www.buffalocreekhoa.com/_files/ugd/393016_c765f78371fa41c08df663199318a09e.pdf)). Turf approval is its own step: [HOA approval for artificial turf](/guides/hoa-turf-approval/).
+- **Check the HOA.** Barefoot Lakes in [Firestone](/areas/firestone-co/) keeps play structures to rear or side yards, at least 5 feet from the property line and no taller than 12 feet ([Barefoot Lakes guidelines](https://www.stvrainmd.live/files/5457a4faf/SVLMD+-+2026+08+07+-+Amended+%26+Restated+Residential+Improvement+Guidelines+%26+Site+Restrictions+for+Barefoot.pdf)). Buffalo Creek in [Wellington](/areas/wellington-co/) doesn't allow metal A-frame swing sets (Buffalo Creek guidelines). Turf approval is its own step: [HOA approval for artificial turf](/guides/hoa-turf-approval/).
 
 Then ask the installer where the anchors or footings go, whether they go in before the base, how deep they reach against that 30-inch frost depth, and where the seams fall. A good answer names the set's manual and shows the seams on the layout.

@@ -88,7 +88,7 @@ sources:
     url: "https://lowes.synlawn.com/wp-content/uploads/2024/06/SY24247_Lowes_ProductWarranty_v1.pdf"
     checked: "2026-09-25"
 published: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-10"
 related:
   services:
     - putting-greens
@@ -149,7 +149,7 @@ The Colorado Division of Insurance warns that after major hail storms "contracto
 
 It depends on the policy, and the policy may not say. The Colorado Division of Insurance says damage from windstorms or hail storms "is usually covered," and that policies "vary from company to company" ([Division of Insurance](https://doi.colorado.gov/my-homeowners-insurance-doesnt-cover-what)). That rule is about the house. For turf, the question is which part of the policy it belongs to, and neither the common ISO homeowners form nor Colorado's required summary of coverage names artificial turf.
 
-Here is what the ISO Homeowners 3 form ([sample form, HO 00 03](https://www.iii.org/sites/default/files/docs/pdf/HO3_sample.pdf)) says about each place turf could fall:
+Here is what the ISO Homeowners 3 form (sample form, HO 00 03) says about each place turf could fall:
 
 | Where turf could fall | What the form says | Hail? |
 |---|---|---|

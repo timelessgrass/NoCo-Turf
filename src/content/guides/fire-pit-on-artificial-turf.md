@@ -119,7 +119,7 @@ sources:
     url: "https://library.municode.com/co/firestone/codes/municipal_code?nodeId=TIT16FIDECO_CH6DEDEST_16.6.4LASCFE"
     checked: "2026-09-25"
 published: "2026-09-25"
-updated: "2026-10-16"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -182,7 +182,7 @@ Gas usually keeps working longer than wood. The county sets restrictions for uni
 
 - **Unincorporated Larimer County** was under Stage 1 on October 16, 2026. The county says Stage 1 may still allow fires in permanent fire pits and gas grills, while a fire ban prohibits all open burning, fire pits, fireworks and charcoal grills included ([Larimer County](https://www.larimer.gov/emergency/mitigating-against-hazards/larimer-county-fire-restrictions-bans)).
 - **Fort Collins** has been in Stage 1 since May 18, 2026, until rescinded ([PFA](https://www.poudre-fire.org/programs-services/current-fire-bans-and-restrictions)). Under Stage 1 the City's code still allows gas- or liquid-fueled fire pits, grills and heaters, and clean, dry wood or charcoal in approved portable fire pits and chimineas ([City Code](https://library.municode.com/co/fort_collins/codes/municipal_code?nodeId=CH9FIPRPR_ARTIIOPFIBURE_S9-25ST1FIREPRPEAC)).
-- **A tighter stage.** From May 6 to May 26, 2026, Larimer's increased restrictions for unincorporated areas banned charcoal, pellet and wood grills and wood fires in permanent fireplaces, while gas- and liquid-fueled fires, fire pits included, stayed allowed, as Berthoud Fire posted them ([Berthoud Fire](https://www.berthoudfire.org/larimer-county-burn-restrictions)).
+- **A tighter stage.** From May 6 to May 26, 2026, Larimer's increased restrictions for unincorporated areas banned charcoal, pellet and wood grills and wood fires in permanent fireplaces, while gas- and liquid-fueled fires, fire pits included, stayed allowed, as Berthoud Fire posted them (Berthoud Fire).
 
 So a propane or natural-gas fire table stays usable through more stages than a wood pit or a charcoal kettle, and it throws no embers onto the lawn. In Greeley and other Weld County towns, check the town and the fire district rather than Larimer's page.
 

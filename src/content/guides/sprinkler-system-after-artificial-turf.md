@@ -64,6 +64,7 @@ layerRefs:
   - fclwd-service-area
   - longmont-mild-drought-response-2026
   - greeley-adequate-water-year-2026
+  - watering-trees-with-artificial-turf.greeley-trees-oct-mar
   - greeley-rebates-no-turf-program
   - does-artificial-turf-freeze.noaa-freeze-fort-collins
   - does-artificial-turf-freeze.noaa-freeze-loveland
@@ -113,7 +114,7 @@ sources:
     checked: "2026-09-25"
   - label: "Fort Collins-Loveland Water District, WaterSense Smart Sprinkler Rebate Program"
     url: "https://fclwd.com/smart-sprinkler-rebate/"
-    checked: "2026-09-25"
+    checked: "2026-12-10"
   - label: "Fort Collins-Loveland Water District, Watering Restrictions"
     url: "https://fclwd.com/watering-restrictions/"
     checked: "2026-09-24"
@@ -134,7 +135,10 @@ sources:
     checked: "2026-09-24"
   - label: "City of Greeley news release, April 17, 2026"
     url: "https://greeleyco.gov/news/2026/20260417-greeley-water-and-sewer-board-declares-adequate-water-year-urges-wise-stewardship/"
-    checked: "2026-09-24"
+    checked: "2026-12-10"
+  - label: "City of Greeley, Water Restrictions, Violations, and Variances"
+    url: "https://greeleyco.gov/water-and-sewer/save-water/restrictions-violations-variances/"
+    checked: "2026-12-10"
   - label: "City of Greeley, Residential Water Rebates"
     url: "https://greeleyco.gov/water-and-sewer/save-water/residential-rebates/"
     checked: "2026-09-24"
@@ -148,7 +152,7 @@ sources:
     url: "https://plantscience.psu.edu/research/centers/ssrc/documents/temperature-irrigation.pdf"
     checked: "2026-09-25"
 published: "2026-09-25"
-updated: "2026-10-16"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -228,9 +232,9 @@ A kept zone is still a live zone, with a valve, a backflow preventer and a fall 
 | [Johnstown](/areas/johnstown-co/) | Level 3: 2 assigned days a week, none from 10 a.m. to 6 p.m., until the outdoor season ended October 15; since then, trees and shrubs by hand on weekends only | None listed |
 | [Severance](/areas/severance-co/) | Standing schedule: 3 assigned days, none from 11 a.m. to 5 p.m.; no lawn watering December 1 through March 31 | None listed |
 | [Windsor](/areas/windsor-co/) Town water | No watering from 10 a.m. to 6 p.m.; no 2026 drought stage posted | Homeowner backflow testing is voluntary |
-| Fort Collins-Loveland Water District (parts of [Fort Collins](/areas/fort-collins-co/), [Loveland](/areas/loveland-co/), Timnath and Windsor) | Voluntary Water Shortage Watch; its 2026 outdoor season has ended | Free 75-minute Slow the Flow sprinkler evaluation; $100 bill credit for a WaterSense smart controller bought in 2026 (receipt by November 30) |
+| Fort Collins-Loveland Water District (parts of [Fort Collins](/areas/fort-collins-co/), [Loveland](/areas/loveland-co/), Timnath and Windsor) | Voluntary Water Shortage Watch; its 2026 outdoor season has ended | Free 75-minute Slow the Flow sprinkler evaluation; the 2026 smart-sprinkler rebate program is closed. Check back in spring 2027 for the next program details |
 | [Longmont](/areas/longmont-co/) | Mild Drought Response: residents encouraged, not required, to cut back | Free irrigation assessment through Resource Central |
-| [Greeley](/areas/greeley-co/) | Adequate water year: normal guidelines through October 31 | Rebates on irrigation equipment |
+| [Greeley](/areas/greeley-co/) | No lawn watering November 1 through April 14 without a variance; watering trees is allowed October through March | Check the city's current irrigation-equipment rebates |
 
 In Windsor's RainDance neighborhood, irrigation runs on non-potable water billed at $4.53 per 1,000 gallons plus an annual capital fee of $277.68 per unit, charged at the start of the irrigation season ([RainDance Metropolitan District](https://www.raindancemetrodistrict.org/non-potable-irrigation-water)). Capping lawn zones cuts the gallons, not the per-unit fee. Other providers are in our [water savings guide](/guides/water-savings/).
 

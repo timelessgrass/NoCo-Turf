@@ -53,6 +53,9 @@ layerRefs:
   - greeley-hard-clay-city
   - cgs-landscaping-near-foundations
 sources:
+  - label: "Town of Johnstown, 2026 Watering Schedule calendar (PDF)"
+    url: "https://www.johnstownco.gov/DocumentCenter/View/2348/2026-Johnstown-Watering-Schedule-Downloadable-PDF"
+    checked: "2026-12-10"
   - label: "NC State Extension, Dogs and Turfgrass Interactions (AG-905, 2021)"
     url: "https://content.ces.ncsu.edu/dogs-and-turfgrass-interactions"
     checked: "2026-09-25"
@@ -110,11 +113,8 @@ sources:
   - label: "Town of Severance, Watering Guidelines and Restrictions"
     url: "https://www.townofseverance.org/396/Watering-Guidelines-and-Restrictions"
     checked: "2026-09-25"
-  - label: "Town of Johnstown, Water FAQs: Water Conservation Schedule"
-    url: "https://www.johnstownco.gov/m/faq?cat=37"
-    checked: "2026-10-16"
 published: "2026-09-25"
-updated: "2026-10-16"
+updated: "2026-12-10"
 related:
   services:
     - pet-turf
@@ -136,7 +136,7 @@ Turf that smells of dog urine is holding it somewhere: on the blades, in the inf
 
 ## Why does turf smell worse on hot days and after a light rain?
 
-Because the smell is mostly ammonia, and warmth and a little moisture are what make it. Dog urine's major components include water, urea and uric acid ([NC State Extension](https://content.ces.ncsu.edu/dogs-and-turfgrass-interactions)). The urease enzyme turns urea and water into ammonium, which then becomes ammonia gas at the surface. Montana State University Extension, which studies the same reaction in urea fertilizer, says warmth speeds both steps: a rise from 45°F to 60°F can double the loss to the air ([MSU Extension](https://www.montana.edu/extension/Full_HTML_Pubs/EB0208-FactorsAffectingNitrogenFertilizerVolatilization/EB0208-FactorsAffectingNitrogenFertilizerVolatilization.html)). NOAA's Greeley UNC station averages a June-to-August high of 88.9°F.
+Because the smell is mostly ammonia, and warmth and a little moisture are what make it. Dog urine's major components include water, urea and uric acid (NC State Extension). The urease enzyme turns urea and water into ammonium, which then becomes ammonia gas at the surface. Montana State University Extension, which studies the same reaction in urea fertilizer, says warmth speeds both steps: a rise from 45°F to 60°F can double the loss to the air ([MSU Extension](https://www.montana.edu/extension/Full_HTML_Pubs/EB0208-FactorsAffectingNitrogenFertilizerVolatilization/EB0208-FactorsAffectingNitrogenFertilizerVolatilization.html)). NOAA's Greeley UNC station averages a June-to-August high of 88.9°F.
 
 Rain matters too. In the same research, it generally took 0.5 inch or more of precipitation in one event to carry urea deep enough to stop the loss. The largest losses came from a moist surface followed by slow drying, and light scattered rain "may increase rather than prevent" them ([MSU urea research](https://landresources.montana.edu/ureavolatilization/learned.html)). A field is not a dog run, but it is the same urea: an evening sprinkle, a warm morning, and the run smells worse than before it rained.
 
@@ -204,4 +204,4 @@ Greeley's code, for one, says little about urine. In [Greeley](/areas/greeley-co
 
 ## Do watering restrictions cover hosing off turf?
 
-None of the three towns below names artificial turf in its watering rules, so the wording decides. Milliken's is explicit: hand-watering, meaning a hose held in the hand with a positive shutoff nozzle, or a bucket, is allowed every day and isn't bound by the sprinkler hours ([Town of Milliken](https://millikenco.gov/194/Watering-Schedule)). Severance makes it unlawful to use any outside water source between 11 a.m. and 5 p.m. ([Town of Severance](https://www.townofseverance.org/396/Watering-Guidelines-and-Restrictions)), so rinse before or after. Johnstown's water FAQs ask for hand watering on your assigned day with an automatic shutoff nozzle, and since the season ended October 15, 2026, they allow only trees and shrubs to be hand watered, on Saturdays and Sundays when it is above 40 degrees ([Johnstown water FAQs](https://www.johnstownco.gov/m/faq?cat=37)). They don't mention turf, so it depends on how Johnstown reads its rules; ask the town's water conservation staff before rinsing a dog run. Every town's 2026 rules are in [do you have to water artificial turf](/guides/do-you-have-to-water-artificial-turf/).
+None of the three towns below names artificial turf in its watering rules, so the wording decides. Milliken's is explicit: hand-watering, meaning a hose held in the hand with a positive shutoff nozzle, or a bucket, is allowed every day and isn't bound by the sprinkler hours ([Town of Milliken](https://millikenco.gov/194/Watering-Schedule)). Severance makes it unlawful to use any outside water source between 11 a.m. and 5 p.m. ([Town of Severance](https://www.townofseverance.org/396/Watering-Guidelines-and-Restrictions)), so rinse before or after. Johnstown's [2026 calendar](https://www.johnstownco.gov/DocumentCenter/View/2348/2026-Johnstown-Watering-Schedule-Downloadable-PDF) ends the outdoor irrigation season October 15 and labels November and December for hand watering trees and shrubs on Saturdays and Sundays, with no watering from 10 a.m. to 6 p.m. It does not address rinsing artificial turf. Ask Town water-conservation staff how those limits apply to a dog run before rinsing. Every town's 2026 rules are in [do you have to water artificial turf](/guides/do-you-have-to-water-artificial-turf/).

@@ -141,7 +141,7 @@ sources:
     url: "https://library.municode.com/co/milliken/codes/municipal_code?nodeId=CH16LAUSCO_ARTIIIGESTAPALDI_DIV3LABUFEWAST_S16-3-315AMLARE"
     checked: "2026-09-25"
 published: "2026-09-25"
-updated: "2026-09-25"
+updated: "2026-12-10"
 related:
   services:
     - artificial-turf-installation
@@ -211,7 +211,7 @@ What a lawn's water is worth once it's gone is in [water savings from artificial
 Start from the fact that HOA and metro-district documents in Northern Colorado use the word in opposite ways:
 
 - **Heron Lakes, [Berthoud](/areas/berthoud-co/):** "Xeriscape is allowed within Heron Lakes, including non-irrigated artificial turf," while the required plantings still apply ([Heron Lakes rules](https://www.berthoudheritagemd.live/s/Heron-Lakes-Design-Rules-and-Regulations-June-1-2026.pdf)).
-- **Buffalo Creek, [Wellington](/areas/wellington-co/):** under its Xeriscaping guideline, revised in 2019, "Artificial turf or plants are prohibited" ([Buffalo Creek guidelines](https://www.buffalocreekhoa.com/_files/ugd/393016_c765f78371fa41c08df663199318a09e.pdf)).
+- **Buffalo Creek, [Wellington](/areas/wellington-co/):** under its Xeriscaping guideline, revised in 2019, "Artificial turf or plants are prohibited" (Buffalo Creek guidelines).
 - **The Ridge, [Johnstown](/areas/johnstown-co/):** each large lot needs at least 50% living coverage within three years, and living coverage does not include artificial turf ([The Ridge Design Guidelines](https://www.johnstownco.gov/DocumentCenter/View/1217/The-Ridge-Design-Guidelines-0324-PDF-STAMPED)).
 
 Then work through it:

@@ -245,10 +245,10 @@
     "quote": "Hand-watering and drip irrigation shall be permitted Monday through Sunday and not be restricted by the above-mentioned lawn-sprinkling restrictions. Hand-watering shall mean holding in the hand a hose with an attached positive shutoff nozzle or a bucket and does not include operating a hose with a sprinkler or manually operating an irrigation controller.",
     "source_url": "https://millikenco.gov/194/Watering-Schedule",
     "source_label": "Town of Milliken, Watering Schedule",
-    "checked": "2026-11-02",
+    "checked": "2026-12-10",
     "reachable": true,
     "status": "VERIFIED",
-    "recheck": "2026-12-02",
+    "recheck": "2027-01-09",
     "numbers": [],
     "notes": "Same page as milliken-watering-schedule (sprinkler hours). The page does not name artificial turf."
   },
@@ -260,41 +260,55 @@
     "quote": "No watering shall be allowed between 11:00 A.M. and 5:00 P.M. Hand watering of flowers, shrubs, and trees shall be allowed each day by hose during permitted hours, provided such hose has a shut-off valve attached which terminates flow when not manually activated. It is unlawful to use any outside water sources between 11:00 A.M. and 5:00 P.M.",
     "source_url": "https://www.townofseverance.org/396/Watering-Guidelines-and-Restrictions",
     "source_label": "Town of Severance, Watering Guidelines and Restrictions",
-    "checked": "2026-11-02",
+    "checked": "2026-12-10",
     "reachable": true,
     "status": "VERIFIED",
-    "recheck": "2026-12-02",
+    "recheck": "2027-01-09",
     "numbers": ["11", "5"],
     "notes": "Standing rule, not a 2026 drought stage (see severance-mandatory-schedule). The page does not name artificial turf."
   },
   {
     "id": "dog-urine-smell-artificial-turf.johnstown-level-3-hand-watering",
     "layer": "drought",
-    "applies_to": ["johnstown-co"],
-    "fact": "Johnstown's water FAQs, still posted after the 2026 season ended October 15, say hardscapes should not be spray-washed, ask that hand watering be done on the property's scheduled watering day with an automatic shutoff nozzle, and allow trees and shrubs to be hand watered after October 15 on Saturdays and Sundays when it is above 40 degrees.",
-    "quote": "To support community-wide water efficiency efforts the following uses are not permitted or have limitations: Hardscapes (driveways, sidewalks, patios, etc.) should not be spray-washed. Use dry-cleaning methods such as sweeping or spot cleaning when possible. … Hand watering and supplemental irrigation for items such as vegetable gardens, decorative pots, hanging baskets, and similar plantings should be done on-site and in a water-efficient manner on the properties' scheduled watering day with an automatic shutoff nozzle to prevent water waste. … Yes, you can water your trees and shrubs after October 15th, on Saturdays and Sundays. Watering your trees and shrubs should only be done by hand and when the temperature outside is above 40 degrees.",
-    "source_url": "https://www.johnstownco.gov/m/faq?cat=37",
-    "source_label": "Town of Johnstown, Water FAQs: Water Conservation Schedule",
-    "checked": "2026-10-16",
+    "applies_to": [
+      "johnstown-co"
+    ],
+    "fact": "Johnstown's official 2026 watering calendar runs the outdoor irrigation season from April 20 to October 15, labels November and December for hand watering of trees and shrubs on Saturdays and Sundays only, and prints a no-watering window from 10 a.m. to 6 p.m. The calendar does not address rinsing artificial turf.",
+    "quote": "HAND WATERING ONLY: SATURDAY & SUNDAY TREES & SHRUBS \u2026 No watering shall occur between 10am and 6pm.",
+    "source_url": "https://www.johnstownco.gov/DocumentCenter/View/2348/2026-Johnstown-Watering-Schedule-Downloadable-PDF",
+    "source_label": "Town of Johnstown, 2026 Watering Schedule calendar (November and December pages)",
+    "checked": "2026-12-10",
     "reachable": true,
     "status": "VERIFIED",
-    "recheck": "2026-11-23",
-    "numbers": ["2026", "15", "40"],
-    "notes": "Re-read 2026-10-16 (the day's saved copy of /m/faq?cat=37): the Level 3 FAQ text (2 days a week; in place April 20 to October 15, 2026; no watering 10 a.m. - 6 p.m.) is gone; the 2026 Level 3 rules are in johnstown-level-3-2026. Johnstown's Faq.aspx?QID=239 to 241 links redirect to this category page. The FAQ does not name artificial turf. The page HTML writes the apostrophe in \"properties' scheduled\" as &apos;."
+    "recheck": "2027-01-09",
+    "numbers": [
+      "2026",
+      "20",
+      "15",
+      "10",
+      "6"
+    ],
+    "notes": "Replaced the removed Water Conservation Schedule FAQ on 2026-12-10 with the official calendar downloaded from the current /665/2026-Watering-Schedule page. The current calendar supports the seasonal, weekend and hour limits only. It does not establish a 40-degree legal condition, shutoff-nozzle requirement, hardscape spray-washing rule, or absence of exemptions. Confirm current interpretation with Town water-conservation staff before rinsing artificial turf. General cold-weather watering advice from CSU remains separately sourced."
   },
   {
     "id": "dog-urine-smell-artificial-turf.johnstown-after-october-15",
     "layer": "drought",
-    "applies_to": ["johnstown-co"],
-    "fact": "Since Johnstown's outdoor watering season ended on October 15, 2026, its water FAQs allow trees and shrubs to be watered only by hand, on Saturdays and Sundays, when it is above 40 degrees outside.",
-    "quote": "Yes, you can water your trees and shrubs after October 15th, on Saturdays and Sundays. Watering your trees and shrubs should only be done by hand and when the temperature outside is above 40 degrees.",
-    "source_url": "https://www.johnstownco.gov/m/faq?cat=37",
-    "source_label": "Town of Johnstown, Water FAQs: Can I water my trees and shrubs?",
-    "checked": "2026-10-16",
+    "applies_to": [
+      "johnstown-co"
+    ],
+    "fact": "Johnstown's official 2026 watering calendar labels November and December for hand watering of trees and shrubs on Saturdays and Sundays only, and still prints a no-watering window from 10 a.m. to 6 p.m. The calendar does not address rinsing artificial turf.",
+    "quote": "HAND WATERING ONLY: SATURDAY & SUNDAY TREES & SHRUBS \u2026 No watering shall occur between 10am and 6pm.",
+    "source_url": "https://www.johnstownco.gov/DocumentCenter/View/2348/2026-Johnstown-Watering-Schedule-Downloadable-PDF",
+    "source_label": "Town of Johnstown, 2026 Watering Schedule calendar (November and December pages)",
+    "checked": "2026-12-10",
     "reachable": true,
     "status": "VERIFIED",
-    "recheck": "2026-11-23",
-    "numbers": ["15", "2026", "40"],
-    "notes": "Moved 2026-10-16 from the 2026 Watering Schedule page (/665/), which no longer carries this text. The FAQ names trees and shrubs only; it does not say whether rinsing artificial turf is allowed after the season ends."
+    "recheck": "2027-01-09",
+    "numbers": [
+      "2026",
+      "10",
+      "6"
+    ],
+    "notes": "Replaced the removed Water Conservation Schedule FAQ on 2026-12-10 with the official calendar downloaded from the current /665/2026-Watering-Schedule page. The current calendar supports the seasonal, weekend and hour limits only. It does not establish a 40-degree legal condition, shutoff-nozzle requirement, hardscape spray-washing rule, or absence of exemptions. Confirm current interpretation with Town water-conservation staff before rinsing artificial turf. General cold-weather watering advice from CSU remains separately sourced."
   }
 ]

@@ -564,6 +564,14 @@ test('guide-owned layer files: a record in src/data/layers/guides/ is found; its
   assert.equal(ok.status, 0, ok.out);
   assert.doesNotMatch(ok.out, /is not in src\/data\/layers/);
 
+  write('src/data/layers/guides/turf-rules-northern-colorado.json', [rec({ recheck: '2020-01-01' })]);
+  const overdue = run();
+  assert.equal(overdue.status, 1, overdue.out);
+  assert.match(overdue.out, /x layer file: .*recheck 2020-01-01 has passed/);
+  const publication = run('--freshness-warnings');
+  assert.equal(publication.status, 0, publication.out);
+  assert.match(publication.out, /! layer file: .*recheck 2020-01-01 has passed/);
+
   write('src/data/layers/guides/turf-rules-northern-colorado.json', [rec({ source_url: 'http://example.gov/colorado/sb23-178', recheck: '2020-01-01' }), rec({ id: 'fixture-cure' })]);
   const rules = run(path.join(dir, 'src/content/guides/turf-rules-northern-colorado.md'));
   assert.equal(rules.status, 1, rules.out);
@@ -577,8 +585,8 @@ test('guide-owned layer files: a record in src/data/layers/guides/ is found; its
   assert.match(dup.out, /x FAIL duplicate layer id fixture-fc-luc \(src\/data\/layers\/fixtures\.json and src\/data\/layers\/guides\/turf-rules-northern-colorado\.json\)/);
 });
 
-test('the real repo passes (towns, guides and work may not exist yet)', () => {
-  const r = spawnSync(process.execPath, [path.join(root, 'scripts/check-content.mjs')], { encoding: 'utf8' });
+test('the real repo passes the production content gate', () => {
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/check-content.mjs'), '--freshness-warnings'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /Town gate/);
 });
