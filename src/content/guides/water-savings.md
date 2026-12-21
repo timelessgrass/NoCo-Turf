@@ -123,7 +123,7 @@ sources:
   # build-water-rates:source:start
   - label: "NoCo Turf Co. water-rates dataset 2026 (CSV, CC BY 4.0), derived by scripts/build-water-rates.mjs: 24 in × 144 cu in ÷ 231 = 14.961 gal per sq ft (0.623 gal per inch), 14,961 gal a year per 1,000 sq ft; US dollars a year per 1,000 sq ft, 45 to 278: Fort Collins Utilities 53–71; FCLWD 45–102; FCLWD City IGA 75–172; NWCWD 78; Greeley 92–195; Windsor 125–278; RainDance 68; Loveland 64; Longmont 72–196; Little Thompson 60–155 (+150 above the allotment)"
     url: "https://www.nocoturf.com/data/noco-water-rates-2026.csv"
-    checked: "2026-10-16"
+    checked: "2026-12-21"
   # build-water-rates:source:end
 published: "2026-09-24"
 updated: "2026-12-10"
