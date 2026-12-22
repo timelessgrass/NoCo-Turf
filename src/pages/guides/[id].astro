@@ -34,6 +34,7 @@ import GuideHoaLetter from '../../components/GuideHoaLetter.astro';
 import GuideGlyph from '../../components/GuideGlyph.astro';
 import GuidePhotos from '../../components/GuidePhotos.astro';
 import GuideReviews from '../../components/GuideReviews.astro';
+import GuideNextStep from '../../components/GuideNextStep.astro';
 import { QUOTES, GOOGLE_URL } from '../../data/reviews';
 import { visibleGuides, visibleTowns, visibleTopics, guideLabel } from '../../lib/visible';
 import { assertGuideNamespace } from '../../lib/content-policy.mjs';
@@ -174,6 +175,7 @@ const graph = [article, ...(dataset ? [dataset] : []), ...faqGraph(faq)];
 
       <div class="gread__body">
         <AnswerBox question={smart(d.answer.question)} answer={smart(d.answer.answer)} />
+        <GuideNextStep />
 
         {letterId && (
           <a class="gjump" href={`#${letterId}`}>

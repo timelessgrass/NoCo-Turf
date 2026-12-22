@@ -32,6 +32,15 @@ const years = fact<number>(brief.identity?.founder_experience_years);
 const svcPhoto = (id: string | null, slug: string) => (id ? photo(id) : SERVICE_SCENE[slug] ? scene(SERVICE_SCENE[slug]) : null);
 
 const faq = [
+  { q: 'How do I get a price for my yard?',
+    a: 'Tell us your town, the rough size and what you want to use the yard for. We arrange a yard walk to look at the space, the ground and the drainage. You get a plan and price in writing before any work starts.',
+    href: '/contact/#estimate', hrefLabel: 'Start your yard estimate' },
+  { q: 'Do I need exact measurements before I contact you?',
+    a: 'No. A rough guess is fine, and the form has a "Not sure yet" size option. We measure when we walk the yard, so you can start without working out every detail first.',
+    href: '/contact/#estimate', hrefLabel: 'Tell us about your yard' },
+  { q: 'Can you help me choose between lawn, pet turf and a putting green?',
+    a: 'Yes. We install turf lawns, dog yards and backyard putting greens. Tell us how people and pets use each part of the space, and we can talk through the layout, drainage and turf choices with you.',
+    href: '/services/', hrefLabel: 'Compare what we install' },
   { q: 'Can my HOA stop me from putting turf in my backyard?',
     a: 'Not behind a detached house. Colorado law says an HOA can’t ban artificial turf in your backyard, though it can still set design rules. Front yards aren’t covered, and a townhome HOA can limit turf to the back.',
     href: '/guides/hoa-turf-approval/', hrefLabel: 'How HOA approval works' },

@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { phoneHref, phoneDisplay } from '../data/brief';
+---
+<aside class="guide-next" aria-labelledby="guide-next-h">
+  <h2 id="guide-next-h">Planning turf in Northern Colorado?</h2>
+  <p>Tell us your town and how you’ll use the yard. We’ll measure it with you.</p>
+  <div class="guide-next__actions">
+    <a class="btn btn--paint" href="#estimate" data-cta="guide-answer-quote">Book a yard walk</a>
+    {phoneHref && <a class="btn btn--line" href={phoneHref} data-cta="guide-answer-call"><Icon name="phone" />Call {phoneDisplay}</a>}
+  </div>
+</aside>
+<style>
+  .guide-next { margin: 24px 0 36px; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--ground-2); }
+  .guide-next h2 { margin: 0 0 10px; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: -0.025em; }
+  .guide-next p { margin: 0; max-width: 58ch; color: var(--ink-2); }
+  .guide-next__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .guide-next__actions .btn { max-width: 100%; }
+  @media (max-width: 540px) { .guide-next__actions .btn { width: 100%; } }
+</style>
