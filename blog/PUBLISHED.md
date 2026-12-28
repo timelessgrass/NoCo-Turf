@@ -11,3 +11,4 @@ One line per publish, written by .github/workflows/weekly-publish.yml.
 2026-12-10 backyard-ice-rink-on-artificial-turf
 2026-12-15 backyard-chickens-on-artificial-turf
 2026-12-21 trampoline-on-artificial-turf
+2026-12-28 colorado-wildfire-code-and-artificial-turf
